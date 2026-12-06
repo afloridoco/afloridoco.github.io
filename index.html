@@ -1,0 +1,2816 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexandra Florido · Comunicación, estrategia comercial y de marca</title>
+<meta name="description" content="Portafolio de Alexandra Florido, comunicadora orientada a la estrategia comercial y de marca. Comunicación Social, opción Comunicaciones Integradas de Mercadeo, UCAB.">
+<meta name="theme-color" content="#f1eadd">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<script>
+  /* Mark JS support before the first paint. CSS uses these classes to switch on enhancements. */
+  (function () {
+    var raiz = document.documentElement;
+    raiz.classList.add("js");
+    var calma = window.matchMedia && window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+    if (calma && "IntersectionObserver" in window) {
+      raiz.classList.add("con-motion");
+    }
+  })();
+</script>
+<style>
+/* ==========================================================
+   Tokens
+   ========================================================== */
+:root {
+  /* Her palette. The values are sampled from slide 1 of her identity deck. */
+  --crema: #f1eadd;
+  --tinta: #122c3f;
+  --terracota: #db7455;
+  --salvia: #7e937f;
+
+  /* Derived tones. Each one mixes two colors of her palette. */
+  --tinta-media: color-mix(in srgb, var(--tinta) 76%, var(--crema));
+  --rejilla: color-mix(in srgb, var(--tinta) 8%, transparent);
+  --regla-tenue: color-mix(in srgb, var(--tinta) 26%, transparent);
+  --marco-diapo: color-mix(in srgb, var(--crema) 32%, transparent);
+
+  --fuente: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --curva: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Grid. Four columns on phones, twelve on desktop. */
+  --max: 1440px;
+  --margen: 16px;
+  --hueco: 12px;
+  --cols: 4;
+  --alto-cabecera: 48px;
+}
+
+@media (min-width: 960px) {
+  :root {
+    --margen: 40px;
+    --hueco: 20px;
+    --cols: 12;
+    --alto-cabecera: 56px;
+  }
+}
+
+/* ==========================================================
+   Base
+   ========================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-color: var(--tinta) var(--crema);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--alto-cabecera) + 16px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  overflow-x: clip;
+  background: var(--crema);
+  color: var(--tinta);
+  font-family: var(--fuente);
+  font-size: 17px;
+  font-weight: 400;
+  font-stretch: 100%;
+  line-height: 1.55;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The visible column grid. It lives on the page root, so it runs through every section. */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding-left: var(--margen);
+  padding-right: var(--margen);
+  background-image:
+    linear-gradient(to right, var(--rejilla) 1px, transparent 1px),
+    linear-gradient(to left, var(--rejilla) 1px, transparent 1px);
+  background-size:
+    calc((100% + var(--hueco)) / var(--cols)) 100%,
+    100% 100%;
+  background-repeat: repeat-x, no-repeat;
+  background-origin: content-box;
+  background-clip: content-box;
+  pointer-events: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+strong {
+  font-weight: 800;
+}
+
+::selection {
+  background: var(--terracota);
+  color: var(--tinta);
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.saltar {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 50;
+  padding: 12px 16px;
+  background: var(--tinta);
+  color: var(--crema);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-160%);
+}
+
+.saltar:focus-visible {
+  transform: none;
+  outline-color: var(--terracota);
+}
+
+/* ==========================================================
+   Layout helpers
+   ========================================================== */
+.marco {
+  width: 100%;
+  max-width: var(--max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--margen);
+  padding-right: var(--margen);
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--hueco);
+}
+
+.rejilla > * {
+  min-width: 0;
+}
+
+/* Small metadata labels: uppercase, tracked, tabular figures. */
+.etiqueta {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hairlines. A rule sits on top of each element that carries data-raya. */
+[data-raya] {
+  position: relative;
+}
+
+[data-raya]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left center;
+}
+
+[data-raya="gruesa"]::before {
+  height: 3px;
+}
+
+/* A rule on a padded page container stops at the content edges, like every other rule. */
+.marco[data-raya]::before {
+  left: var(--margen);
+  right: var(--margen);
+}
+
+/* With motion allowed, each rule draws in from the left when it enters the view. */
+.con-motion [data-raya]::before {
+  transform: scaleX(0);
+  transition: transform 1100ms var(--curva);
+}
+
+.con-motion [data-raya].visto::before {
+  transform: scaleX(1);
+}
+
+/* ==========================================================
+   Header
+   ========================================================== */
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--crema);
+  border-bottom: 1px solid var(--tinta);
+}
+
+.cabecera__fila {
+  align-items: stretch;
+  min-height: var(--alto-cabecera);
+}
+
+.cabecera__marca,
+.cabecera__curso {
+  display: none;
+}
+
+.cabecera__nav {
+  grid-column: 1 / -1;
+}
+
+.cabecera__nav ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  height: 100%;
+}
+
+.cabecera__nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  min-height: 48px;
+  padding: 0 8px;
+  border-left: 1px solid var(--tinta);
+  font-size: 13px;
+  font-weight: 600;
+  font-stretch: 92%;
+  line-height: 1.1;
+  text-decoration: none;
+  transition: background-color 160ms linear, color 160ms linear;
+}
+
+.cabecera__nav li:last-child a {
+  border-right: 1px solid var(--tinta);
+}
+
+.cabecera__nav .num {
+  display: none;
+  color: var(--tinta-media);
+  font-variant-numeric: tabular-nums;
+  transition: color 160ms linear;
+}
+
+/* The current section gets a terracotta bar at the foot of its cell. */
+.cabecera__nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 4px;
+  background: var(--terracota);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms var(--curva);
+}
+
+.cabecera__nav a[aria-current="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Hover and focus invert the cell, as on a printed index tab. */
+.cabecera__nav a:hover,
+.cabecera__nav a:focus-visible {
+  background: var(--tinta);
+  color: var(--crema);
+  outline: none;
+}
+
+.cabecera__nav a:hover .num,
+.cabecera__nav a:focus-visible .num {
+  color: var(--terracota);
+}
+
+@media (min-width: 960px) {
+  .cabecera__marca {
+    display: flex;
+    grid-column: 1 / 4;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+
+  .cabecera__curso {
+    display: flex;
+    grid-column: 4 / 7;
+    align-items: center;
+    color: var(--tinta-media);
+  }
+
+  .cabecera__nav {
+    grid-column: 7 / -1;
+  }
+
+  .cabecera__nav a {
+    padding: 0 14px;
+    font-size: 14px;
+    font-stretch: 100%;
+  }
+
+  .cabecera__nav .num {
+    display: inline;
+  }
+}
+
+/* ==========================================================
+   Hero
+   ========================================================== */
+.portada {
+  padding-top: 16px;
+  padding-bottom: 72px;
+}
+
+.portada__cuerpo {
+  /* The name fills the content width. The divisor is the width of "Alexandra" in em at this stretch. */
+  --nombre: calc((100vw - 2 * var(--margen)) / 5.12);
+  --linea: calc(var(--nombre) * 0.86);
+  grid-template-rows: auto auto auto auto;
+}
+
+.portada__nombre {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  position: relative;
+  z-index: 2;
+  font-size: var(--nombre);
+  font-weight: 900;
+  font-stretch: 100%;
+  line-height: var(--linea);
+  letter-spacing: -0.045em;
+  margin-left: -0.04em;
+}
+
+.portada__linea {
+  display: block;
+  /* The clip cuts only below the line box. The rising words appear from under a baseline. */
+  clip-path: inset(-40% -5% 0 -5%);
+}
+
+.portada__linea > span {
+  display: block;
+}
+
+/* The photo sits on a terracotta plane of the same size.
+   Multiply turns its white studio ground into that plane and keeps the hard rectangle. */
+.portada__foto {
+  grid-column: 2 / -1;
+  grid-row: 2;
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  margin-top: 20px;
+  background: var(--terracota);
+}
+
+.portada__foto img {
+  width: 100%;
+  aspect-ratio: 6 / 7;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+}
+
+.portada__texto {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  padding-top: 28px;
+}
+
+.portada__lema {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  max-width: 18ch;
+  text-wrap: balance;
+}
+
+.portada__tagline {
+  margin-top: 16px;
+  padding-top: 14px;
+  max-width: 34ch;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  margin-top: 28px;
+  padding: 0 20px;
+  background: var(--tinta);
+  color: var(--crema);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 180ms linear, color 180ms linear;
+}
+
+.boton svg {
+  transition: transform 260ms var(--curva);
+}
+
+.boton:hover,
+.boton:focus-visible {
+  background: var(--terracota);
+  color: var(--tinta);
+  outline-color: var(--tinta);
+}
+
+.boton:hover svg,
+.boton:focus-visible svg {
+  transform: translateY(3px);
+}
+
+/* Contact links under the button. Contact data must be easy to find from the first screen. */
+.portada__contacto {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 22px;
+  row-gap: 8px;
+  margin-top: 18px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.portada__contacto a {
+  display: inline-block;
+  padding: 10px 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.portada__contacto a:hover,
+.portada__contacto a:focus-visible {
+  text-decoration-thickness: 3px;
+}
+
+.portada__ficha {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--hueco);
+  margin-top: 40px;
+}
+
+.portada__ficha > div {
+  padding-top: 10px;
+  padding-bottom: 14px;
+}
+
+.portada__ficha dt {
+  color: var(--tinta-media);
+}
+
+.portada__ficha dd {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+@media (min-width: 960px) {
+  /* The hero fills the first screen, so the fold lands in empty space, not on the next section.
+     The 64vw bound keeps the height sane in very tall windows. */
+  .portada {
+    min-height: min(calc(100svh - var(--alto-cabecera)), 64vw);
+    padding-top: 12px;
+    padding-bottom: 96px;
+  }
+
+  .portada__cuerpo {
+    /* The name fills the content width at 125% stretch.
+       It never grows past about a quarter of the viewport height, so the hero fits laptop screens. */
+    --nombre: min(calc((min(100vw, var(--max)) - 2 * var(--margen)) / 6.2), 26vh);
+    grid-template-rows: var(--linea) var(--linea) auto;
+  }
+
+  .portada__nombre {
+    grid-row: 1 / 3;
+    font-stretch: 125%;
+  }
+
+  .portada__foto {
+    grid-column: 9 / -1;
+    grid-row: 2 / 4;
+    /* The figure keeps the 6:7 height of the photo instead of stretching with the text column. */
+    align-self: start;
+    margin-top: 16px;
+  }
+
+  .portada__texto {
+    grid-column: 1 / 6;
+    grid-row: 3;
+    align-self: start;
+    padding-top: 36px;
+  }
+
+  .portada__lema {
+    font-size: 36px;
+    max-width: 22ch;
+  }
+
+  .portada__ficha {
+    grid-column: 6 / 9;
+    grid-row: 3;
+    align-self: start;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 40px;
+  }
+
+  .portada__ficha > div {
+    padding-top: 8px;
+    padding-bottom: 12px;
+  }
+}
+
+/* Entrance: the name rises and the photo uncovers on its plane. All of it ends within one second. */
+@media (prefers-reduced-motion: no-preference) {
+  .portada__linea > span {
+    animation: suizo-sube 900ms var(--curva) both;
+  }
+
+  .portada__linea:nth-child(2) > span {
+    animation-delay: 90ms;
+  }
+
+  .portada__foto img {
+    animation: suizo-descubre 1000ms var(--curva) 200ms both;
+  }
+}
+
+@keyframes suizo-sube {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes suizo-descubre {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ==========================================================
+   Sections and section heads
+   ========================================================== */
+.seccion {
+  padding-top: 72px;
+  padding-bottom: 24px;
+}
+
+.cabeza {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: end;
+  row-gap: 16px;
+  padding-top: 28px;
+  margin-bottom: 48px;
+}
+
+.cabeza__num {
+  grid-column: 1 / 3;
+  position: relative;
+  isolation: isolate;
+  font-size: 104px;
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  padding-left: 2px;
+}
+
+/* The terracotta block sits behind the lower part of the numeral. */
+.cabeza__num::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: -14px;
+  height: 64%;
+  background: var(--terracota);
+}
+
+.cabeza__nombre {
+  grid-column: 1 / -1;
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  padding-top: 14px;
+}
+
+@media (min-width: 960px) {
+  .seccion {
+    padding-top: 128px;
+  }
+
+  .cabeza {
+    margin-bottom: 72px;
+  }
+
+  .cabeza__num {
+    grid-column: 1 / 4;
+    font-size: 200px;
+  }
+
+  .cabeza__num::before {
+    bottom: -18px;
+  }
+
+  .cabeza__nombre {
+    grid-column: 4 / -1;
+    font-size: 112px;
+    padding-top: 0;
+  }
+}
+
+/* Block headings inside a section. */
+.bloque__titulo {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+/* ==========================================================
+   01 Perfil
+   ========================================================== */
+.declaracion {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: 14px;
+  padding-top: 20px;
+  padding-bottom: 48px;
+}
+
+.declaracion .bloque__titulo {
+  grid-column: 1 / -1;
+}
+
+/* The value proposition is longer than the mission, so its lines run wider and smaller. */
+.declaracion.declaracion--propuesta p {
+  font-size: 21px;
+  line-height: 1.4;
+  max-width: 46ch;
+}
+
+.declaracion p {
+  grid-column: 1 / -1;
+  font-size: 24px;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  max-width: 34ch;
+}
+
+.identidad {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: 28px;
+  padding-top: 20px;
+  padding-bottom: 56px;
+}
+
+.identidad > .bloque__titulo {
+  grid-column: 1 / -1;
+}
+
+.identidad__item {
+  grid-column: 1 / -1;
+  padding-top: 14px;
+}
+
+.identidad__item h4 {
+  margin-bottom: 10px;
+}
+
+.identidad__item p {
+  font-size: 20px;
+  line-height: 1.35;
+  max-width: 30ch;
+}
+
+.auditoria {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: 28px;
+  padding-top: 20px;
+  padding-bottom: 72px;
+}
+
+.auditoria > .bloque__titulo {
+  grid-column: 1 / -1;
+}
+
+.auditoria__item {
+  grid-column: 1 / -1;
+}
+
+.auditoria__item h4 {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 5px 10px 4px;
+  background: var(--tinta);
+  color: var(--crema);
+}
+
+.auditoria__item p {
+  font-size: 19px;
+  line-height: 1.5;
+  max-width: 44ch;
+}
+
+@media (min-width: 960px) {
+  .declaracion {
+    padding-top: 24px;
+    padding-bottom: 64px;
+  }
+
+  .declaracion .bloque__titulo {
+    grid-column: 1 / 4;
+  }
+
+  .declaracion p {
+    grid-column: 4 / 12;
+    font-size: 34px;
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+  }
+
+  .declaracion.declaracion--propuesta p {
+    font-size: 26px;
+    line-height: 1.34;
+  }
+
+  .identidad {
+    padding-top: 24px;
+    padding-bottom: 72px;
+  }
+
+  .identidad > .bloque__titulo {
+    grid-column: 1 / 4;
+  }
+
+  .identidad__item:nth-of-type(1) {
+    grid-column: 4 / 7;
+  }
+
+  .identidad__item:nth-of-type(2) {
+    grid-column: 7 / 10;
+  }
+
+  .identidad__item:nth-of-type(3) {
+    grid-column: 10 / 13;
+  }
+
+  .identidad__item p {
+    font-size: 21px;
+  }
+
+  .auditoria {
+    padding-top: 24px;
+    padding-bottom: 112px;
+  }
+
+  .auditoria > .bloque__titulo {
+    grid-column: 1 / 4;
+  }
+
+  .auditoria__item:nth-of-type(1) {
+    grid-column: 4 / 9;
+  }
+
+  .auditoria__item:nth-of-type(2) {
+    grid-column: 9 / 13;
+  }
+
+  /* Evidencia sits under Fortaleza, in the same text columns. */
+  .auditoria__item:nth-of-type(3) {
+    grid-column: 4 / 9;
+  }
+
+}
+
+/* ==========================================================
+   02 Experiencia
+   ========================================================== */
+.trabajos {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+}
+
+.trabajos__cabeza {
+  display: none;
+}
+
+.trabajo {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: 10px;
+  padding-top: 20px;
+  padding-bottom: 32px;
+}
+
+.trabajo__periodo,
+.trabajo__empresa,
+.trabajo__cargo,
+.trabajo__texto {
+  grid-column: 1 / -1;
+}
+
+.trabajo__anio {
+  display: block;
+  white-space: nowrap;
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.trabajo__meses {
+  display: block;
+  margin-top: 6px;
+  color: var(--tinta-media);
+}
+
+.trabajo__empresa h3 {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.trabajo__empresa p {
+  margin-top: 4px;
+  color: var(--tinta-media);
+}
+
+.trabajo__cargo {
+  align-self: start;
+  justify-self: start;
+  padding: 5px 10px 4px;
+  border: 1px solid var(--tinta);
+}
+
+.trabajo__texto {
+  max-width: 60ch;
+}
+
+.formacion {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: 40px;
+  margin-top: 48px;
+}
+
+.formacion__bloque {
+  grid-column: 1 / -1;
+  padding-top: 20px;
+}
+
+.formacion__bloque .bloque__titulo {
+  margin-bottom: 18px;
+}
+
+.formacion__grande {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.formacion__detalle {
+  margin-top: 10px;
+  font-size: 19px;
+}
+
+.formacion__fecha {
+  margin-top: 14px;
+  color: var(--tinta-media);
+}
+
+/* Secondary school follows the university, with a clear gap between the two. */
+.formacion__previo {
+  margin-top: 28px;
+}
+
+.idiomas {
+  display: grid;
+  gap: 18px;
+}
+
+.idiomas div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 16px;
+  row-gap: 4px;
+}
+
+.idiomas dt {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.idiomas dd {
+  color: var(--tinta-media);
+}
+
+@media (min-width: 960px) {
+  .trabajos__cabeza {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    padding-bottom: 12px;
+    color: var(--tinta-media);
+  }
+
+  .trabajos__cabeza span:nth-child(1) {
+    grid-column: 1 / 3;
+  }
+
+  .trabajos__cabeza span:nth-child(2) {
+    grid-column: 3 / 6;
+  }
+
+  .trabajos__cabeza span:nth-child(3) {
+    grid-column: 6 / 8;
+  }
+
+  .trabajos__cabeza span:nth-child(4) {
+    grid-column: 8 / 13;
+  }
+
+  .trabajo {
+    padding-top: 28px;
+    padding-bottom: 44px;
+  }
+
+  .trabajo__periodo {
+    grid-column: 1 / 3;
+  }
+
+  .trabajo__empresa {
+    grid-column: 3 / 6;
+  }
+
+  .trabajo__cargo {
+    grid-column: 6 / 8;
+  }
+
+  .trabajo__texto {
+    grid-column: 8 / 13;
+  }
+
+  .trabajo__anio {
+    font-size: 28px;
+  }
+
+  .trabajo__empresa h3 {
+    font-size: 32px;
+  }
+
+  .formacion {
+    margin-top: 96px;
+  }
+
+  .formacion__bloque:nth-of-type(1) {
+    grid-column: 1 / 7;
+  }
+
+  .formacion__bloque:nth-of-type(2) {
+    grid-column: 8 / 13;
+  }
+
+  .formacion__grande,
+  .idiomas dt {
+    font-size: 40px;
+  }
+}
+
+/* ==========================================================
+   03 Proyectos: index with hover reveal
+   ========================================================== */
+.intro {
+  grid-column: 1 / -1;
+  margin-bottom: 32px;
+  font-size: 20px;
+  line-height: 1.4;
+  max-width: 40ch;
+}
+
+.indice {
+  grid-column: 1 / -1;
+  position: relative;
+  display: grid;
+  grid-template-columns: subgrid;
+  margin-bottom: 24px;
+}
+
+.indice__fila {
+  grid-column: 1 / -1;
+}
+
+.indice__fila:last-child {
+  border-bottom: 1px solid var(--tinta);
+}
+
+.indice__enlace {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 40%;
+  column-gap: 12px;
+  align-items: start;
+  padding-top: 16px;
+  padding-bottom: 18px;
+  text-decoration: none;
+}
+
+.indice__num {
+  position: relative;
+  isolation: isolate;
+  justify-self: start;
+  padding: 2px 4px 0;
+  font-size: 15px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.indice__num::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--terracota);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 320ms var(--curva);
+}
+
+.indice__texto {
+  display: block;
+  transition: transform 420ms var(--curva);
+}
+
+.indice__titulo {
+  display: block;
+  text-wrap: balance;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.indice__meta {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--tinta-media);
+}
+
+.indice__curso,
+.indice__rol {
+  display: block;
+}
+
+.indice__curso {
+  font-weight: 700;
+  color: var(--tinta);
+}
+
+.indice__img {
+  grid-column: 3;
+  grid-row: 1;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  outline: 1px solid var(--tinta);
+  outline-offset: -1px;
+}
+
+/* Row hover: the text shifts right and the number gets its terracotta block. */
+.indice__fila:hover .indice__texto,
+.indice__enlace:focus-visible .indice__texto {
+  transform: translateX(14px);
+}
+
+.indice__fila:hover .indice__num::before,
+.indice__enlace:focus-visible .indice__num::before {
+  transform: scaleX(1);
+}
+
+.indice__enlace:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (min-width: 960px) {
+  .intro {
+    grid-column: 4 / 11;
+    margin-bottom: 56px;
+    font-size: 24px;
+  }
+
+  .indice {
+    margin-bottom: 40px;
+  }
+
+  .indice__fila {
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+
+  .indice__enlace {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    column-gap: var(--hueco);
+    padding-top: 22px;
+    padding-bottom: 26px;
+  }
+
+  .indice__num {
+    grid-column: 1;
+    margin-top: 6px;
+    font-size: 18px;
+  }
+
+  .indice__texto {
+    grid-column: 2 / 10;
+  }
+
+  .indice__titulo {
+    font-size: 56px;
+    line-height: 0.95;
+  }
+
+  .indice__meta {
+    margin-top: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .indice__curso,
+  .indice__rol {
+    display: inline;
+  }
+
+  .indice__curso {
+    font-weight: 600;
+    color: var(--tinta-media);
+  }
+
+  .indice__rol::before {
+    content: " · ";
+  }
+
+  .indice__img {
+    grid-column: 10 / 13;
+  }
+}
+
+/* Desktop pointer with JS: each cover leaves its row and waits in the empty columns on the right.
+   The row is the containing block, so the cover opens level with the row under the pointer. */
+@media (min-width: 960px) and (hover: hover) and (pointer: fine) {
+  .js .indice__fila {
+    grid-column: 1 / 8;
+  }
+
+  .js .indice__texto {
+    grid-column: 2 / -1;
+  }
+
+  .js .indice__img {
+    position: absolute;
+    top: 0;
+    left: calc(100% + var(--hueco));
+    z-index: 1;
+    width: calc((100% - 6 * var(--hueco)) / 7 * 5 + 4 * var(--hueco));
+    outline: none;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 260ms var(--curva);
+    pointer-events: none;
+  }
+
+  .js .indice__fila:hover .indice__img,
+  .js .indice__enlace:focus-visible .indice__img {
+    z-index: 2;
+    clip-path: inset(0 0 0 0);
+    transition-duration: 560ms;
+  }
+
+  /* With no row active, the first cover stays in the slot. */
+  .js .indice:not(:has(.indice__fila:hover, .indice__enlace:focus-visible)) .indice__fila:first-child .indice__img {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ==========================================================
+   Cases
+   ========================================================== */
+.caso {
+  padding-top: 72px;
+}
+
+.caso__cabeza {
+  row-gap: 18px;
+  padding-top: 24px;
+}
+
+.caso__num {
+  grid-column: 1 / 3;
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.caso__ficha {
+  grid-column: 3 / -1;
+  align-self: end;
+}
+
+.caso__ficha dt {
+  color: var(--tinta-media);
+}
+
+.caso__ficha dd {
+  margin-top: 2px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.caso__titulo {
+  grid-column: 1 / -1;
+}
+
+.caso__nombre {
+  display: block;
+  text-wrap: balance;
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+
+.caso__sub {
+  display: block;
+  margin-top: 14px;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  max-width: 26ch;
+}
+
+.caso__texto {
+  row-gap: 36px;
+  padding-top: 40px;
+}
+
+.campo {
+  grid-column: 1 / -1;
+  padding-top: 14px;
+}
+
+.campo h4 {
+  margin-bottom: 12px;
+}
+
+.campo p {
+  max-width: 62ch;
+}
+
+.campo--lista li {
+  padding-top: 9px;
+  padding-bottom: 10px;
+  border-top: 1px solid var(--regla-tenue);
+}
+
+.campo--lista li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* Proceso: each step shows its two-digit number on the left of the text. */
+.pasos {
+  counter-reset: paso;
+}
+
+.pasos li {
+  counter-increment: paso;
+  padding-left: 2.4em;
+}
+
+.pasos li::before {
+  content: counter(paso, decimal-leading-zero);
+  float: left;
+  width: 2.4em;
+  margin-left: -2.4em;
+  color: var(--tinta);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Aprendizajes: the delivery sentence sits above the list. */
+.campo--aprendizajes > ul {
+  margin-top: 16px;
+}
+
+.herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 14px;
+  row-gap: 4px;
+  margin-bottom: 14px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.herramientas li + li::before {
+  content: "/";
+  margin-right: 14px;
+  color: var(--tinta-media);
+  font-weight: 400;
+}
+
+/* "Mi rol": the largest text of each case after its title. */
+.rol {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: 18px;
+  padding-top: 24px;
+  padding-bottom: 8px;
+}
+
+.rol__etiqueta {
+  grid-column: 1 / -1;
+  justify-self: start;
+  align-self: start;
+  padding: 7px 12px 6px;
+  background: var(--terracota);
+  color: var(--tinta);
+  font-size: 14px;
+}
+
+.rol__texto {
+  grid-column: 1 / -1;
+  font-size: 27px;
+  font-weight: 400;
+  line-height: 1.17;
+  letter-spacing: -0.015em;
+  max-width: 32ch;
+  text-wrap: pretty;
+}
+
+.caso--breve .rol {
+  padding-top: 24px;
+}
+
+@media (min-width: 960px) {
+  .caso {
+    padding-top: 128px;
+  }
+
+  .caso__cabeza {
+    row-gap: 24px;
+    padding-top: 32px;
+  }
+
+  .caso__num {
+    grid-column: 1 / 4;
+    grid-row: 1;
+    font-size: 132px;
+  }
+
+  .caso__ficha {
+    grid-column: 1 / 4;
+    grid-row: 2;
+    align-self: start;
+  }
+
+  .caso__titulo {
+    grid-column: 4 / -1;
+    grid-row: 1 / 3;
+  }
+
+  .caso__nombre {
+    font-size: 112px;
+    line-height: 0.84;
+  }
+
+  .caso__sub {
+    margin-top: 22px;
+    font-size: 30px;
+  }
+
+  .caso--breve .caso__nombre {
+    font-size: 84px;
+    line-height: 0.88;
+  }
+
+  .caso__texto {
+    row-gap: 0;
+    padding-top: 72px;
+  }
+
+  /* Each field is one row. The label sits in columns 1–3 and the text in columns 4–10.
+     The text runs at 18px with a measure of about 65 characters. */
+  .campo {
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: start;
+    padding-top: 18px;
+    padding-bottom: 48px;
+  }
+
+  .campo h4 {
+    grid-column: 1 / 4;
+    margin-bottom: 0;
+    padding-top: 6px;
+  }
+
+  .campo > p,
+  .campo > ul,
+  .campo > ol {
+    grid-column: 4 / 11;
+  }
+
+  /* The label takes the first row. The sentence and the list stack in the text columns. */
+  .campo--aprendizajes h4,
+  .campo--aprendizajes > p {
+    grid-row: 1;
+  }
+
+  .campo--aprendizajes > ul {
+    grid-row: 2;
+  }
+
+  .campo p,
+  .campo--lista li {
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .campo p {
+    max-width: 57ch;
+  }
+
+  .herramientas {
+    font-size: 26px;
+  }
+
+  .rol {
+    padding-top: 36px;
+    padding-bottom: 56px;
+  }
+
+  .rol__etiqueta {
+    grid-column: 1 / 4;
+    padding: 9px 14px 8px;
+    font-size: 16px;
+  }
+
+  .rol__texto {
+    grid-column: 4 / 13;
+    font-size: 46px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ==========================================================
+   Slide gallery: a sideways track
+   ========================================================== */
+.galeria {
+  margin-top: 40px;
+  padding-top: 16px;
+  padding-bottom: 28px;
+  background: var(--tinta);
+  color: var(--crema);
+}
+
+.galeria__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  margin-bottom: 16px;
+}
+
+.galeria__estado {
+  color: var(--crema);
+}
+
+.galeria__estado b {
+  color: var(--terracota);
+  font-weight: 700;
+}
+
+.galeria__estado .con-js {
+  display: none;
+}
+
+.js .galeria__estado .con-js {
+  display: inline;
+}
+
+.js .galeria__estado .sin-js {
+  display: none;
+}
+
+.galeria__controles {
+  display: none;
+}
+
+.js .galeria__controles {
+  display: flex;
+}
+
+.galeria__boton {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--crema) 60%, transparent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--crema);
+  cursor: pointer;
+  transition: background-color 160ms linear, color 160ms linear, opacity 160ms linear;
+}
+
+.galeria__boton + .galeria__boton {
+  border-left: 0;
+}
+
+.galeria__boton:hover,
+.galeria__boton:focus-visible {
+  background: var(--crema);
+  color: var(--tinta);
+  outline-color: var(--terracota);
+}
+
+.galeria__boton[aria-disabled="true"] {
+  opacity: 0.32;
+  cursor: default;
+}
+
+.galeria__boton[aria-disabled="true"]:hover {
+  background: transparent;
+  color: var(--crema);
+}
+
+.galeria__pista {
+  --inicio: max(var(--margen), calc((100% - var(--max)) / 2 + var(--margen)));
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: var(--inicio);
+  scroll-padding-right: var(--inicio);
+  padding-left: var(--inicio);
+  padding-right: var(--inicio);
+  padding-bottom: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--terracota) color-mix(in srgb, var(--crema) 12%, transparent);
+}
+
+.galeria__pista:focus-visible {
+  outline: 2px solid var(--terracota);
+  outline-offset: -2px;
+}
+
+.galeria__lista {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+}
+
+.galeria__item {
+  flex: 0 0 auto;
+  width: 84vw;
+  scroll-snap-align: start;
+}
+
+.galeria__item figure {
+  padding: 8px;
+  border: 1px solid var(--marco-diapo);
+}
+
+.galeria__item img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.galeria__item figcaption {
+  display: flex;
+  gap: 12px;
+  padding-top: 10px;
+  padding-left: 2px;
+  color: var(--crema);
+}
+
+.galeria__item figcaption b {
+  color: var(--terracota);
+  font-weight: 700;
+}
+
+@media (min-width: 960px) {
+  .galeria {
+    margin-top: 56px;
+    padding-top: 24px;
+    padding-bottom: 40px;
+  }
+
+  .galeria__barra {
+    margin-bottom: 24px;
+  }
+
+  .galeria__lista {
+    gap: var(--hueco);
+  }
+
+  .galeria__item {
+    width: min(68vw, 920px);
+  }
+
+  .galeria__item figure {
+    padding: 12px;
+  }
+}
+
+/* ==========================================================
+   04 Contacto
+   ========================================================== */
+.contacto {
+  margin-top: 96px;
+  padding-top: 64px;
+  padding-bottom: 72px;
+  background: var(--terracota);
+  color: var(--tinta);
+}
+
+.contacto .cabeza__num::before {
+  background: var(--crema);
+}
+
+.contacto__cierre {
+  grid-column: 1 / -1;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  max-width: 22ch;
+  text-wrap: balance;
+}
+
+.contacto__correo {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: 10px;
+  margin-top: 48px;
+  padding-top: 18px;
+}
+
+.contacto__correo dt {
+  grid-column: 1 / -1;
+}
+
+.contacto__correo dd {
+  grid-column: 1 / -1;
+}
+
+.contacto__correo dd + dt {
+  margin-top: 28px;
+}
+
+.contacto__correo a {
+  display: inline-block;
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  transition: background-color 160ms linear, color 160ms linear;
+}
+
+.contacto__correo a:hover,
+.contacto__correo a:focus-visible {
+  background: var(--tinta);
+  color: var(--terracota);
+  outline-color: var(--tinta);
+  text-decoration-color: transparent;
+}
+
+@media (min-width: 960px) {
+  .contacto {
+    margin-top: 144px;
+    padding-top: 104px;
+    padding-bottom: 120px;
+  }
+
+  .contacto__cierre {
+    grid-column: 4 / 12;
+    font-size: 64px;
+  }
+
+  .contacto__correo {
+    margin-top: 88px;
+  }
+
+  .contacto__correo dt {
+    grid-column: 1 / 4;
+    padding-top: 12px;
+  }
+
+  .contacto__correo dd {
+    grid-column: 4 / -1;
+  }
+
+  .contacto__correo dd + dt,
+  .contacto__correo dd + dt + dd {
+    margin-top: 40px;
+  }
+
+  .contacto__correo a {
+    font-size: 52px;
+    white-space: nowrap;
+  }
+}
+
+/* ==========================================================
+   Footer
+   ========================================================== */
+.pie {
+  padding-top: 28px;
+  padding-bottom: 36px;
+  background: var(--tinta);
+  color: var(--crema);
+}
+
+.pie__fila {
+  row-gap: 16px;
+  align-items: center;
+}
+
+.pie__nombre {
+  grid-column: 1 / -1;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.pie__datos {
+  grid-column: 1 / -1;
+  color: var(--crema);
+}
+
+.pie__arriba {
+  grid-column: 1 / -1;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pie__arriba:hover,
+.pie__arriba:focus-visible {
+  color: var(--terracota);
+  outline-color: var(--terracota);
+}
+
+@media (min-width: 960px) {
+  .pie__nombre {
+    grid-column: 1 / 4;
+  }
+
+  .pie__datos {
+    grid-column: 4 / 10;
+  }
+
+  .pie__arriba {
+    grid-column: 10 / 13;
+    justify-self: end;
+  }
+}
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="marco rejilla cabecera__fila">
+    <a class="cabecera__marca" href="#inicio">Alexandra Florido</a>
+    <p class="cabecera__curso etiqueta">Portafolio profesional · UCAB</p>
+    <nav class="cabecera__nav" aria-label="Secciones">
+      <ul>
+        <li><a href="#perfil"><span class="num">01</span> Perfil</a></li>
+        <li><a href="#experiencia"><span class="num">02</span> Experiencia</a></li>
+        <li><a href="#proyectos"><span class="num">03</span> Proyectos</a></li>
+        <li><a href="#contacto"><span class="num">04</span> Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <!-- Hero -->
+  <section class="portada" id="inicio" aria-labelledby="nombre">
+    <div class="marco rejilla portada__cuerpo">
+      <h1 class="portada__nombre" id="nombre">
+        <span class="portada__linea"><span>Alexandra</span></span>
+        <span class="portada__linea"><span>Florido</span></span>
+      </h1>
+      <figure class="portada__foto">
+        <img src="img/retrato-jardin-bn.jpg" width="810" height="945" alt="Alexandra Florido sonríe en un jardín, con una camisa de cuero negra. Retrato en blanco y negro.">
+      </figure>
+      <dl class="portada__ficha">
+        <div data-raya>
+          <dt class="etiqueta">Carrera</dt>
+          <dd>Comunicación Social, opción Comunicaciones Integradas de Mercadeo</dd>
+        </div>
+        <div data-raya>
+          <dt class="etiqueta">Universidad</dt>
+          <dd>UCAB, Caracas</dd>
+        </div>
+        <div data-raya>
+          <dt class="etiqueta">Egreso previsto</dt>
+          <dd>Julio 2027</dd>
+        </div>
+        <div data-raya>
+          <dt class="etiqueta">Idiomas</dt>
+          <dd>Castellano e inglés</dd>
+        </div>
+      </dl>
+      <div class="portada__texto">
+        <p class="portada__lema">Comunicadora orientada a la estrategia comercial y de marca</p>
+        <p class="portada__tagline" data-raya>Comunicación con propósito, estrategia, ventas y creatividad.</p>
+        <a class="boton" href="#proyectos">
+          Ver los proyectos
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5v12M2.5 8.5 8 14l5.5-5.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></svg>
+        </a>
+        <ul class="portada__contacto" aria-label="Contacto">
+          <li><a href="mailto:a.florido@gmail.com">Correo</a></li>
+          <li><a href="https://wa.me/584245785306" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="cv/alexandra-florido-cv.pdf" download="Alexandra-Florido-CV.pdf">CV en PDF</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 Perfil -->
+  <section class="seccion" id="perfil" aria-labelledby="perfil-titulo">
+    <div class="marco rejilla">
+      <h2 class="cabeza" id="perfil-titulo" data-raya="gruesa">
+        <span class="cabeza__num">01</span>
+        <span class="cabeza__nombre">Perfil</span>
+      </h2>
+
+      <div class="declaracion declaracion--propuesta" data-raya>
+        <h3 class="bloque__titulo">Propuesta de valor</h3>
+        <p>Soy comunicadora social en formación, en la opción Comunicaciones Integradas de Mercadeo. Soy auténtica y me considero una «people person». Desde 2021 trabajo de cara al cliente en Londres, Madrid y Caracas. En Skechers fui la mejor vendedora de la tienda tres meses seguidos.</p>
+        <p>Del piso de venta traigo lo que el cliente dice de verdad: sus dudas, sus objeciones y lo que lo hace comprar. Uso esa escucha para diseñar estrategias de marca y de comunicación que conectan con las personas y se convierten en ventas. Trabajo en castellano y en inglés.</p>
+      </div>
+
+      <div class="declaracion" data-raya>
+        <h3 class="bloque__titulo">Mi misión</h3>
+        <p>Comunicar ideas con claridad y empatía para entender las necesidades reales de las personas y conectar marcas o soluciones con su propósito de vida o consumo.</p>
+      </div>
+
+      <div class="declaracion" data-raya>
+        <h3 class="bloque__titulo">Mi visión</h3>
+        <p>Construir una trayectoria como estratega comercial y de marca, capaz de transformar la escucha activa y la comprensión humana en relaciones de valor a largo plazo.</p>
+      </div>
+
+      <div class="identidad" data-raya>
+        <h3 class="bloque__titulo">Mi identidad en una frase</h3>
+        <div class="identidad__item" data-raya>
+          <h4 class="etiqueta">Quién soy</h4>
+          <p>Una comunicadora orientada a la estrategia comercial, apasionada por entender a las personas y conectar genuinamente con ellas.</p>
+        </div>
+        <div class="identidad__item" data-raya>
+          <h4 class="etiqueta">Qué aporto</h4>
+          <p>Capacidad de escucha activa para diagnosticar problemas reales, transformar objeciones en confianza y convertir ideas en propuestas de valor cercanas.</p>
+        </div>
+        <div class="identidad__item" data-raya>
+          <h4 class="etiqueta">Hacia dónde voy</h4>
+          <p>Hacia una práctica comercial y estratégica humana, empática y orientada a resultados sostenibles.</p>
+        </div>
+      </div>
+
+      <div class="auditoria" data-raya>
+        <h3 class="bloque__titulo">Fortaleza y elemento diferenciador</h3>
+        <div class="auditoria__item">
+          <h4 class="etiqueta">Fortaleza</h4>
+          <p>Me comunico con facilidad, lidero equipos y escucho con empatía para diagnosticar lo que el cliente necesita.</p>
+        </div>
+        <div class="auditoria__item">
+          <h4 class="etiqueta">Elemento diferenciador</h4>
+          <p>Uno mi formación en estrategia y mercadeo con un interés genuino por las personas. Así humanizo la venta: no empujo un producto, resuelvo una necesidad real.</p>
+        </div>
+        <div class="auditoria__item">
+          <h4 class="etiqueta">Evidencia</h4>
+          <p>Siempre he trabajado de cara al público, en Skechers, Decathlon, Ron Santa Teresa y Go Bravo. En los proyectos de la universidad parto de conocer al consumidor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Experiencia -->
+  <section class="seccion" id="experiencia" aria-labelledby="experiencia-titulo">
+    <div class="marco rejilla">
+      <h2 class="cabeza" id="experiencia-titulo" data-raya="gruesa">
+        <span class="cabeza__num">02</span>
+        <span class="cabeza__nombre">Experiencia y formación</span>
+      </h2>
+
+      <ol class="trabajos">
+        <li class="trabajos__cabeza etiqueta" aria-hidden="true">
+          <span>Periodo</span>
+          <span>Empresa</span>
+          <span>Cargo</span>
+          <span>Qué hice</span>
+        </li>
+        <li class="trabajo" data-raya>
+          <p class="trabajo__periodo">
+            <span class="trabajo__anio">2024</span>
+            <span class="trabajo__meses etiqueta">Junio – octubre 2024</span>
+          </p>
+          <div class="trabajo__empresa">
+            <h3>Go Bravo</h3>
+            <p class="etiqueta">Madrid, España</p>
+          </div>
+          <p class="trabajo__cargo etiqueta">Asesora financiera</p>
+          <p class="trabajo__texto">Trabajé como asesora financiera en una reparadora de deudas, encargándome de hacer planes de financiación para los clientes y asesorándolos en el proceso de solventar sus deudas.</p>
+        </li>
+        <li class="trabajo" data-raya>
+          <p class="trabajo__periodo">
+            <span class="trabajo__anio">2023</span>
+            <span class="trabajo__meses etiqueta">Febrero – agosto 2023</span>
+          </p>
+          <div class="trabajo__empresa">
+            <h3>Ron Santa Teresa</h3>
+            <p class="etiqueta">Caracas, Venezuela</p>
+          </div>
+          <p class="trabajo__cargo etiqueta">Promotora</p>
+          <p class="trabajo__texto">Trabajé en el área de promoción y realizando estrategias de marketing para poder aumentar las ventas del ron.</p>
+        </li>
+        <li class="trabajo" data-raya>
+          <p class="trabajo__periodo">
+            <span class="trabajo__anio">2022</span>
+            <span class="trabajo__meses etiqueta">Abril – diciembre 2022</span>
+          </p>
+          <div class="trabajo__empresa">
+            <h3>Decathlon</h3>
+            <p class="etiqueta">Londres, Reino Unido</p>
+          </div>
+          <p class="trabajo__cargo etiqueta">Ventas</p>
+          <p class="trabajo__texto">Trabajé en el sector de ventas y servicio al cliente en el área de equitación, golf, pesca y boxeo, cerciorándome que el cliente tuviese la mejor experiencia posible en la tienda.</p>
+        </li>
+        <li class="trabajo" data-raya>
+          <p class="trabajo__periodo">
+            <span class="trabajo__anio">2021–2022</span>
+            <span class="trabajo__meses etiqueta">Febrero 2021 – marzo 2022</span>
+          </p>
+          <div class="trabajo__empresa">
+            <h3>Skechers</h3>
+            <p class="etiqueta">Londres, Reino Unido</p>
+          </div>
+          <p class="trabajo__cargo etiqueta">Ventas y marketing</p>
+          <p class="trabajo__texto">Trabajé en el área de ventas y marketing en el centro de Londres, ayudando a los clientes a escoger los zapatos adecuados para sus necesidades y logrando ser la mejor vendedora de la tienda por tres meses seguidos.</p>
+        </li>
+      </ol>
+
+      <div class="formacion">
+        <section class="formacion__bloque" data-raya="gruesa" aria-labelledby="estudios-titulo">
+          <h3 class="bloque__titulo" id="estudios-titulo">Estudios</h3>
+          <p class="formacion__grande">Universidad Católica Andrés Bello</p>
+          <p class="formacion__detalle">Comunicación Social, opción Comunicaciones Integradas de Mercadeo</p>
+          <p class="formacion__fecha etiqueta">Desde septiembre 2020</p>
+          <p class="formacion__detalle formacion__previo">Bachiller, Escuela Las Colinas, Barquisimeto</p>
+          <p class="formacion__fecha etiqueta">2017</p>
+        </section>
+        <section class="formacion__bloque" data-raya="gruesa" aria-labelledby="idiomas-titulo">
+          <h3 class="bloque__titulo" id="idiomas-titulo">Idiomas</h3>
+          <dl class="idiomas">
+            <div>
+              <dt>Castellano</dt>
+              <dd class="etiqueta">Nativo</dd>
+            </div>
+            <div>
+              <dt>Inglés</dt>
+              <dd class="etiqueta">Nivel experto</dd>
+            </div>
+            <div>
+              <dt>Curso de inglés</dt>
+              <dd class="etiqueta">St Giles, Londres</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Proyectos -->
+  <section class="seccion" id="proyectos" aria-labelledby="proyectos-titulo">
+    <div class="marco rejilla">
+      <h2 class="cabeza" id="proyectos-titulo" data-raya="gruesa">
+        <span class="cabeza__num">03</span>
+        <span class="cabeza__nombre">Proyectos</span>
+      </h2>
+
+      <p class="intro">Cuatro proyectos hechos en equipo. Cada uno sigue la misma estructura: objetivo, contexto, brief o reto, insights, rol, herramientas, ejecución, y resultados y aprendizajes. Mi rol va destacado.</p>
+
+      <ol class="indice" aria-label="Índice de proyectos">
+        <li class="indice__fila" data-raya>
+          <a class="indice__enlace" href="#caso-conecta">
+            <span class="indice__num">01</span>
+            <span class="indice__texto">
+              <span class="indice__titulo">Conecta TV</span>
+              <span class="indice__meta"><span class="indice__curso">Televisión y Streaming</span><span class="indice__rol">Gerente de mercadeo y promociones</span></span>
+            </span>
+            <img class="indice__img" src="img/conecta-16.jpg" width="1280" height="720" alt="" loading="lazy">
+          </a>
+        </li>
+        <li class="indice__fila" data-raya>
+          <a class="indice__enlace" href="#caso-frsh">
+            <span class="indice__num">02</span>
+            <span class="indice__texto">
+              <span class="indice__titulo">FRSH Drinks</span>
+              <span class="indice__meta"><span class="indice__curso">Comunicaciones Integradas del Mercadeo</span><span class="indice__rol">Comunicación digital y contenido</span></span>
+            </span>
+            <img class="indice__img" src="img/frsh-01.jpg" width="1280" height="720" alt="" loading="lazy">
+          </a>
+        </li>
+        <li class="indice__fila" data-raya>
+          <a class="indice__enlace" href="#caso-omega">
+            <span class="indice__num">03</span>
+            <span class="indice__texto">
+              <span class="indice__titulo">Omega Agency</span>
+              <span class="indice__meta"><span class="indice__curso">Campañas publicitarias</span><span class="indice__rol">Identidad y propuesta estratégica</span></span>
+            </span>
+            <img class="indice__img" src="img/omega-03.jpg" width="1280" height="720" alt="" loading="lazy">
+          </a>
+        </li>
+        <li class="indice__fila" data-raya>
+          <a class="indice__enlace" href="#caso-burger">
+            <span class="indice__num">04</span>
+            <span class="indice__texto">
+              <span class="indice__titulo">Libro de arte Burger King</span>
+              <span class="indice__meta"><span class="indice__curso">Estrategias publicitarias</span><span class="indice__rol">Paleta y elementos visuales</span></span>
+            </span>
+            <img class="indice__img" src="img/bk-01.jpg" width="1280" height="720" alt="" loading="lazy">
+          </a>
+        </li>
+      </ol>
+    </div>
+
+    <!-- Case 01: Conecta TV -->
+    <article class="caso" id="caso-conecta" aria-labelledby="caso-conecta-titulo">
+      <header class="marco rejilla caso__cabeza" data-raya="gruesa">
+        <p class="caso__num" aria-hidden="true">01</p>
+        <dl class="caso__ficha">
+          <dt class="etiqueta">Asignatura</dt>
+          <dd>Televisión y Streaming</dd>
+        </dl>
+        <h3 class="caso__titulo" id="caso-conecta-titulo">
+          <span class="caso__nombre">Conecta TV</span>
+          <span class="caso__sub">Canal de entretenimiento para adultos jóvenes</span>
+        </h3>
+      </header>
+
+      <div class="galeria" data-galeria>
+        <div class="marco galeria__barra">
+          <p class="galeria__estado etiqueta">
+            <span class="sin-js">4 diapositivas · desliza hacia los lados</span>
+            <span class="con-js" aria-hidden="true">Diapositiva <b data-actual>01</b> / 04</span>
+          </p>
+          <div class="galeria__controles">
+            <button class="galeria__boton" type="button" data-paso="-1" aria-label="Diapositiva anterior de Conecta TV"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M16 9H2.5M8 3 2 9l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></svg></button>
+            <button class="galeria__boton" type="button" data-paso="1" aria-label="Diapositiva siguiente de Conecta TV"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2 9h13.5M10 3l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></svg></button>
+          </div>
+        </div>
+        <div class="galeria__pista" tabindex="0" role="region" aria-label="Diapositivas de Conecta TV. Usa las flechas del teclado para avanzar.">
+          <ol class="galeria__lista">
+            <li class="galeria__item">
+              <figure>
+                <img src="img/conecta-16.jpg" width="1280" height="720" loading="lazy" alt="Diapositiva «Estrategia de mercadeo»: objetivo, redes sociales clave y la lista de tipos de contenido.">
+                <figcaption class="etiqueta"><b>01</b> Estrategia de mercadeo</figcaption>
+              </figure>
+            </li>
+            <li class="galeria__item">
+              <figure>
+                <img src="img/conecta-01.jpg" width="1280" height="720" loading="lazy" alt="Portada de Conecta TV: el logotipo en azul marino sobre fondo gris, con el lema «Conéctate al entretenimiento del futuro».">
+                <figcaption class="etiqueta"><b>02</b> Portada</figcaption>
+              </figure>
+            </li>
+            <li class="galeria__item">
+              <figure>
+                <img src="img/conecta-17.jpg" width="1280" height="720" loading="lazy" alt="Diapositiva de estrategia de mercadeo con colaboraciones con influencers y tipos de contenido.">
+                <figcaption class="etiqueta"><b>03</b> Colaboraciones con influencers</figcaption>
+              </figure>
+            </li>
+            <li class="galeria__item">
+              <figure>
+                <img src="img/conecta-22.jpg" width="1280" height="720" loading="lazy" alt="Diapositiva «Oportunidades para patrocinadores»: alta visibilidad y ejemplos de integración de marcas.">
+                <figcaption class="etiqueta"><b>04</b> Oportunidades para patrocinadores</figcaption>
+              </figure>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="marco rejilla caso__texto">
+        <div class="campo campo--objetivo" data-raya>
+          <h4 class="etiqueta">Objetivo</h4>
+          <p>Crear un canal de entretenimiento para jóvenes que combine la TV tradicional con las redes sociales, ofreciendo contenido dinámico, interactivo y multiplataforma para informar, educar y divertir.</p>
+        </div>
+        <div class="campo campo--contexto" data-raya>
+          <h4 class="etiqueta">Contexto</h4>
+          <p>Los jóvenes consumen contenido de forma digital e interactiva. Conecta TV responde a esa necesidad fusionando TV lineal con streaming y redes sociales, con una cercanía a la cultura digital.</p>
+        </div>
+        <div class="campo campo--reto" data-raya>
+          <h4 class="etiqueta">Brief o reto</h4>
+          <p>Diseñar una propuesta de canal (identidad, estructura de mercadeo y modelo de ingresos) que conecte con audiencias jóvenes y sea atractiva para patrocinadores a través de formatos innovadores e integración natural de marcas.</p>
+        </div>
+        <div class="campo campo--insights campo--lista" data-raya>
+          <h4 class="etiqueta">Insights</h4>
+          <ul>
+            <li>El público valora contenido irreverente, visual e interactivo.</li>
+            <li>Prefieren experiencias multiplataforma y publicidad orgánica.</li>
+            <li>Instagram y TikTok son claves para viralizar y generar comunidad.</li>
+            <li>Formatos efectivos: noticieros ligeros, realities con influencers, comedias y talk shows.</li>
+          </ul>
+        </div>
+
+        <div class="rol" data-raya="gruesa">
+          <h4 class="rol__etiqueta etiqueta">Rol</h4>
+          <p class="rol__texto"><strong>Gerente de mercadeo y promociones</strong>. Me encargué de estrategias publicitarias, campañas en redes sociales, engagement de audiencia, definición de contenidos digitales y propuestas de integración de marcas.</p>
+        </div>
+
+        <div class="campo campo--herramientas" data-raya>
+          <h4 class="etiqueta">Herramientas</h4>
+          <ul class="herramientas">
+            <li>Canva</li>
+            <li>Instagram</li>
+            <li>TikTok</li>
+          </ul>
+          <p>Utilizamos Canva para diseñar la presentación y las piezas visuales del proyecto. Instagram y TikTok los definimos como los canales principales: Instagram para construir comunidad y dirigir tráfico hacia los programas, y TikTok para generar contenido viral y dinámico.</p>
+        </div>
+        <div class="campo campo--proceso campo--lista" data-raya>
+          <h4 class="etiqueta">Ejecución</h4>
+          <ol class="pasos">
+            <li><strong>Investigación del público.</strong> Partimos de cómo consume contenido el adulto joven, de 18 a 35 años. Lo hace en digital, de forma interactiva y en varias pantallas a la vez. De ese análisis salieron los insights y los formatos del canal.</li>
+            <li><strong>Un rol para cada red.</strong> Como gerente de mercadeo y promociones, definí qué hace cada red y cada cuánto publica. Instagram construye comunidad y lleva tráfico a los programas, con cuatro publicaciones semanales y stories diarias. TikTok busca alcance y contenido viral, con cinco a siete publicaciones por semana.</li>
+            <li><strong>Tipos de contenido.</strong> Armé la parrilla digital con noticias de farándula, clips exclusivos de los programas, memes, encuestas y trivias, lives con invitados y retos semanales con audios virales. Para la viralización sumé hashtags propios como #ConectaTV y #NoticiasDelEspectáculo.</li>
+            <li><strong>Colaboraciones con influencers.</strong> Asocié cada programa con un influencer venezolano afín a su tema. La colaboración tenía tres formas: invitarlo al programa, hacer promoción cruzada en redes y crear contenido exclusivo.</li>
+            <li><strong>Propuesta para patrocinadores.</strong> Cerré con lo que el canal ofrece a las marcas, como espacios en pantalla y en redes o productos integrados en la programación. El ejemplo fue Movistar Venezuela como patrocinador de las transmisiones en vivo.</li>
+          </ol>
+        </div>
+        <div class="campo campo--aprendizajes campo--lista" data-raya>
+          <h4 class="etiqueta">Resultados y aprendizajes</h4>
+          <p>Entregamos una propuesta de canal que integra la televisión tradicional con estrategias digitales.</p>
+          <ul class="aprendizajes">
+            <li><strong>Investigar al público antes de definir el formato.</strong> Los noticieros ligeros, los realities con influencers y los talk shows del canal salieron de lo que el adulto joven ya ve en redes. Si hubiéramos empezado por el programa, quizá no tendría audiencia. En el próximo proyecto empezaría por el mismo lugar.</li>
+            <li><strong>Darle a cada red un objetivo y una frecuencia.</strong> Al asignar a Instagram la comunidad y a TikTok la viralización, tuve que fijar cuántas publicaciones y de qué tipo iban en cada una. Con esos números la estrategia se puede medir y defender frente a un patrocinador.</li>
+            <li><strong>Integrar la marca dentro del contenido.</strong> Al público joven le molesta la publicidad forzada. Por eso un producto que aparece dentro de un programa, un evento o un concurso le rinde más al patrocinador que un anuncio aislado. Esta idea me sirve para lo que quiero hacer en ventas, donde el cliente también responde a la experiencia de compra.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Case 02: FRSH Drinks -->
+    <article class="caso" id="caso-frsh" aria-labelledby="caso-frsh-titulo">
+      <header class="marco rejilla caso__cabeza" data-raya="gruesa">
+        <p class="caso__num" aria-hidden="true">02</p>
+        <dl class="caso__ficha">
+          <dt class="etiqueta">Asignatura</dt>
+          <dd>Comunicaciones Integradas del Mercadeo</dd>
+        </dl>
+        <h3 class="caso__titulo" id="caso-frsh-titulo">
+          <span class="caso__nombre">FRSH Drinks</span>
+          <span class="caso__sub">Estrategia de comunicación para marca de mocktails</span>
+        </h3>
+      </header>
+
+      <div class="galeria" data-galeria>
+        <div class="marco galeria__barra">
+          <p class="galeria__estado etiqueta">
+            <span class="sin-js">5 diapositivas · desliza hacia los lados</span>
+            <span class="con-js" aria-hidden="true">Diapositiva <b data-actual>01</b> / 05</span>
+          </p>
+          <div class="galeria__controles">
+            <button class="galeria__boton" type="button" data-paso="-1" aria-label="Diapositiva anterior de FRSH Drinks"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M16 9H2.5M8 3 2 9l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></svg></button>
+            <button class="galeria__boton" type="button" data-paso="1" aria-label="Diapositiva siguiente de FRSH Drinks"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2 9h13.5M10 3l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></svg></button>
+          </div>
+        </div>
+        <div class="galeria__pista" tabindex="0" role="region" aria-label="Diapositivas de FRSH Drinks. Usa las flechas del teclado para avanzar.">
+          <ol class="galeria__lista">
+            <li class="galeria__item">
+              <figure>
+                <img src="img/frsh-01.jpg" width="1280" height="720" loading="lazy" alt="Portada de FRSH Drinks: tres latas de mocktail sobre fondo negro, con salpicaduras de agua.">
+                <figcaption class="etiqueta"><b>01</b> Portada</figcaption>
+              </figure>
+            </li>
+            <li class="galeria__item">
+              <figure>
+                <img src="img/frsh-08.jpg" width="1280" height="720" loading="lazy" alt="Diapositiva «Brand essence»: una rueda con target, atributos del producto, personalidad y beneficios de la marca.">
+                <figcaption class="etiqueta"><b>02</b> Brand essence</figcaption>
+              </figure>
+            </li>
+            <li class="galeria__item">
+              <figure>
+                <img src="img/frsh-06.jpg" width="1280" height="720" loading="lazy" alt="Diapositiva «Matriz DOFA»: fortalezas, debilidades, oportunidades y amenazas de la marca.">
+                <figcaption class="etiqueta"><b>03</b> Matriz DOFA</figcaption>
+              </figure>
+            </li>
+            <li class="galeria__item">
+              <figure>
+                <img src="img/frsh-11.jpg" width="1280" height="720" loading="lazy" alt="Diapositiva «Embudo de ventas»: atracción, interés, conversión y fidelización, entre dos latas de FRSH.">
+                <figcaption class="etiqueta"><b>04</b> Embudo de ventas</figcaption>
+              </figure>
+            </li>
+            <li class="galeria__item">
+              <figure>
+                <img src="img/frsh-13.jpg" width="1280" height="720" loading="lazy" alt="Diapositiva «Mejores publicaciones»: tres publicaciones de la cuenta de FRSH, de abril, mayo y junio.">
+                <figcaption class="etiqueta"><b>05</b> Mejores publicaciones</figcaption>
+              </figure>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="marco rejilla caso__texto">
+        <div class="campo campo--objetivo" data-raya>
+          <h4 class="etiqueta">Objetivo</h4>
+          <p>Desarrollar una estrategia de comunicación integrada para FRSH Drinks que posicione la marca como una opción fresca, saludable y moderna de bebidas sin alcohol, dirigida a un público joven y activo.</p>
+        </div>
+        <div class="campo campo--contexto" data-raya>
+          <h4 class="etiqueta">Contexto</h4>
+          <p>FRSH es una marca venezolana lanzada en 2023 que ofrece mocktails listos para tomar (Paloma, Moscow Mule, Piña Colada, etc.). Compite en un mercado donde las bebidas tradicionales suelen comunicar de forma funcional, mientras FRSH busca diferenciarse por un estilo de vida consciente, social y digital.</p>
+        </div>
+        <div class="campo campo--reto" data-raya>
+          <h4 class="etiqueta">Brief o reto</h4>
+          <p>Crear una propuesta de comunicación que fortalezca la presencia digital de FRSH (especialmente en Instagram y TikTok), construya comunidad y comunique su propuesta de frescura, bienestar y disfrute sin alcohol.</p>
+        </div>
+        <div class="campo campo--insights campo--lista" data-raya>
+          <h4 class="etiqueta">Insights</h4>
+          <ul>
+            <li>El público joven valora opciones saludables que no sacrifiquen el sabor ni la experiencia social.</li>
+            <li>Las marcas tradicionales (Lipton, Arizona) comunican de forma funcional; hay espacio para un enfoque más emocional y experiencial.</li>
+            <li>Instagram es el canal principal de FRSH, pero TikTok tiene potencial de crecimiento.</li>
+            <li>El contenido visual, de bienestar y de vida social consciente genera mejor conexión.</li>
+          </ul>
+        </div>
+
+        <div class="rol" data-raya="gruesa">
+          <h4 class="rol__etiqueta etiqueta">Rol</h4>
+          <p class="rol__texto"><strong>Participé en el área de comunicación digital y estrategia de contenido.</strong> Me encargué de analizar la presencia actual de la marca en redes, proponer líneas de contenido y definir cómo comunicar los atributos de frescura, salud y estilo de vida activo de forma integrada.</p>
+        </div>
+
+        <div class="campo campo--herramientas" data-raya>
+          <h4 class="etiqueta">Herramientas</h4>
+          <ul class="herramientas">
+            <li>Canva</li>
+            <li>Instagram</li>
+            <li>TikTok</li>
+          </ul>
+          <p>Utilizamos Canva para armar la presentación y las piezas visuales del proyecto. Instagram y TikTok los analizamos y propusimos como canales principales de comunicación: Instagram para comunidad y contenido de marca, y TikTok para generar mayor alcance y contenido dinámico.</p>
+        </div>
+        <div class="campo campo--proceso campo--lista" data-raya>
+          <h4 class="etiqueta">Ejecución</h4>
+          <ol class="pasos">
+            <li><strong>Referentes.</strong> Me inspiré en marcas de bebidas saludables y mocktails que venden un estilo de vida y dejan el producto en segundo plano.</li>
+            <li><strong>Historia de la marca.</strong> Reconstruimos la línea de tiempo de FRSH desde su lanzamiento en 2023, con los primeros cuatro sabores, la llegada a licorerías de Caracas y Margarita y los lanzamientos de 2025.</li>
+            <li><strong>Benchmark.</strong> Comparamos su comunicación con la de Lipton y Arizona. Esas marcas hablan del producto y de sus promociones. FRSH habla de la experiencia de tomarlo.</li>
+            <li><strong>Análisis de redes.</strong> Analicé dónde está la actividad digital de la marca. Instagram concentra el 38 %, y TikTok tiene cuenta, pero sin un peso medido. Después revisé las mejores y las peores publicaciones de abril a junio. Los reels de momentos sociales alcanzaron entre 44.800 y 49.300 usuarios; el contenido estático conectó mucho menos.</li>
+            <li><strong>Matriz DOFA y cruce estratégico.</strong> Con la matriz DOFA definimos cuatro acciones: reforzar Instagram, hacer activaciones en puntos de venta, buscar alianzas con bares y restaurantes y explicarle al consumidor los beneficios de los mocktails sin alcohol.</li>
+            <li><strong>Objetivos y propuesta de contenido.</strong> Fijamos tres metas medibles: 10 % del market share de la categoría de tés, alianzas con al menos diez bares o restaurantes en el primer año y 30 % más de recompra en seis meses. Mi parte fue proponer las líneas de contenido (bienestar, momentos sociales y producto) y cómo repartirlas entre Instagram y TikTok.</li>
+          </ol>
+        </div>
+        <div class="campo campo--aprendizajes campo--lista" data-raya>
+          <h4 class="etiqueta">Resultados y aprendizajes</h4>
+          <p>Entregamos una propuesta de comunicación integrada que diferencia a FRSH de las marcas tradicionales.</p>
+          <ul class="aprendizajes">
+            <li><strong>Revisar los números antes de opinar.</strong> Los reels de momentos sociales llegaban a casi 50.000 usuarios, y las piezas estáticas se quedaban cerca de 100 likes o por debajo. Con esa diferencia, pedir más contenido de experiencia dejó de ser una opinión mía. Desde entonces miro las cifras de una marca antes de opinar sobre su contenido.</li>
+            <li><strong>Dar a cada canal un rol propio.</strong> Instagram ya era el canal principal de la marca. TikTok tenía cuenta, pero ningún objetivo. Si cada red tiene su rol, el mismo contenido no se repite en las dos.</li>
+            <li><strong>Comunicar el momento de consumo.</strong> Frente a Lipton y Arizona, FRSH conecta mejor cuando muestra una reunión o un rato de bienestar que cuando muestra la lata sola. Aprendí a buscar la diferencia en lo que vive el cliente, algo que conecta con mi experiencia en ventas.</li>
+            <li><strong>Poner número y plazo a cada objetivo.</strong> Pasar de «crecer en redes» a una meta como 30 % más de recompra en seis meses permite evaluar la propuesta después.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Case 03: Omega Agency -->
+    <article class="caso" id="caso-omega" aria-labelledby="caso-omega-titulo">
+      <header class="marco rejilla caso__cabeza" data-raya="gruesa">
+        <p class="caso__num" aria-hidden="true">03</p>
+        <dl class="caso__ficha">
+          <dt class="etiqueta">Asignatura</dt>
+          <dd>Campañas publicitarias</dd>
+        </dl>
+        <h3 class="caso__titulo" id="caso-omega-titulo">
+          <span class="caso__nombre">Omega Agency</span>
+          <span class="caso__sub">Agencia de campañas digitales</span>
+        </h3>
+      </header>
+
+      <div class="galeria" data-galeria>
+        <div class="marco galeria__barra">
+          <p class="galeria__estado etiqueta">
+            <span class="sin-js">4 diapositivas · desliza hacia los lados</span>
+            <span class="con-js" aria-hidden="true">Diapositiva <b data-actual>01</b> / 04</span>
+          </p>
+          <div class="galeria__controles">
+            <button class="galeria__boton" type="button" data-paso="-1" aria-label="Diapositiva anterior de Omega Agency"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M16 9H2.5M8 3 2 9l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></svg></button>
+            <button class="galeria__boton" type="button" data-paso="1" aria-label="Diapositiva siguiente de Omega Agency"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2 9h13.5M10 3l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></svg></button>
+          </div>
+        </div>
+        <div class="galeria__pista" tabindex="0" role="region" aria-label="Diapositivas de Omega Agency. Usa las flechas del teclado para avanzar.">
+          <ol class="galeria__lista">
+            <li class="galeria__item">
+              <figure>
+                <img src="img/omega-03.jpg" width="1280" height="720" loading="lazy" alt="Diapositiva «Visión y misión» de Omega Agency, con dos bloques de texto en verde.">
+                <figcaption class="etiqueta"><b>01</b> Visión y misión</figcaption>
+              </figure>
+            </li>
+            <li class="galeria__item">
+              <figure>
+                <img src="img/omega-09.jpg" width="1280" height="720" loading="lazy" alt="Diapositiva «Plataforma estrella: Instagram», con las razones estratégicas de la campaña.">
+                <figcaption class="etiqueta"><b>02</b> Plataforma estrella: Instagram</figcaption>
+              </figure>
+            </li>
+            <li class="galeria__item">
+              <figure>
+                <img src="img/omega-11.jpg" width="1280" height="720" loading="lazy" alt="Diapositiva «Campaña de lanzamiento»: concepto creativo «Where rhythm begins» y objetivo de la campaña.">
+                <figcaption class="etiqueta"><b>03</b> Campaña de lanzamiento</figcaption>
+              </figure>
+            </li>
+            <li class="galeria__item">
+              <figure>
+                <img src="img/omega-13.jpg" width="1280" height="720" loading="lazy" alt="Diapositiva «Estrategia creativa» sobre fondo verde: «La música no solo se escucha, se vive».">
+                <figcaption class="etiqueta"><b>04</b> Estrategia creativa</figcaption>
+              </figure>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="marco rejilla caso__texto">
+        <div class="campo campo--objetivo" data-raya>
+          <h4 class="etiqueta">Objetivo</h4>
+          <p>Crear una agencia especializada en campañas digitales que genere posicionamiento, comunidad y conversión a través de estrategias basadas en datos y creatividad.</p>
+        </div>
+        <div class="campo campo--contexto" data-raya>
+          <h4 class="etiqueta">Contexto</h4>
+          <p>Las marcas necesitan campañas medibles que conecten con sus audiencias de forma auténtica. Omega Agency surge como una propuesta de agencia que transforma ideas en resultados reales mediante análisis, innovación y creatividad.</p>
+        </div>
+        <div class="campo campo--reto" data-raya>
+          <h4 class="etiqueta">Brief o reto</h4>
+          <p>Diseñar la identidad, visión, misión, valores y propuesta de valor de una agencia digital capaz de desarrollar campañas estratégicas y medibles para marcas en Venezuela y Latinoamérica.</p>
+        </div>
+        <div class="campo campo--insights campo--lista" data-raya>
+          <h4 class="etiqueta">Insights</h4>
+          <ul>
+            <li>Las marcas buscan resultados medibles, no solo ideas creativas.</li>
+            <li>La combinación de análisis de datos y creatividad genera campañas más efectivas.</li>
+            <li>La adaptabilidad y la innovación son claves en el entorno digital actual.</li>
+            <li>Las conexiones auténticas entre marca y audiencia aumentan el engagement y la conversión.</li>
+          </ul>
+        </div>
+
+        <div class="rol" data-raya="gruesa">
+          <h4 class="rol__etiqueta etiqueta">Rol</h4>
+          <p class="rol__texto"><strong>Participé en la definición de la identidad de la agencia y en la construcción de su propuesta estratégica.</strong> Me enfoqué en estructurar los valores, la visión y la misión, y en traducirlos a un lenguaje claro y profesional para la presentación.</p>
+        </div>
+
+        <div class="campo campo--herramientas" data-raya>
+          <h4 class="etiqueta">Herramientas</h4>
+          <ul class="herramientas">
+            <li>Canva</li>
+          </ul>
+          <p>Utilizamos Canva para diseñar la presentación y las piezas visuales del proyecto. Trabajamos con un estilo limpio y moderno (colores verde y azul) para transmitir profesionalismo y creatividad.</p>
+        </div>
+        <div class="campo campo--proceso campo--lista" data-raya>
+          <h4 class="etiqueta">Ejecución</h4>
+          <ol class="pasos">
+            <li><strong>Investigación.</strong> Me inspiré en agencias digitales que combinan estrategia y creatividad. Investigamos qué buscan hoy las marcas en una campaña: datos, posicionamiento y conversión.</li>
+            <li><strong>Identidad de la agencia.</strong> Esta fue mi parte principal. Con el equipo redacté la visión, la misión y los cinco valores: estrategia, creatividad, compromiso, innovación y adaptabilidad. Mi tarea fue llevarlos a un lenguaje claro y profesional.</li>
+            <li><strong>Propuesta de valor.</strong> Definimos el tagline «Pensamos estrategia, creamos impacto» y un método de tres pasos: análisis, estrategia y resultados.</li>
+            <li><strong>Aplicación a un cliente.</strong> Probamos la agencia con una campaña de lanzamiento en Instagram para una productora de DJs de Afro House en Caracas. La campaña tenía un concepto, «Where rhythm begins», tres fases (expectativa, lanzamiento y consolidación) y cuatro pilares de contenido.</li>
+            <li><strong>Medición y presupuesto.</strong> Cerramos con un indicador por objetivo (alcance, nuevos seguidores, engagement rate, CTR, CPC y CPM) y un presupuesto de 200 USD repartido entre captación, retargeting y optimización. También dejamos un plan de contingencia. Si Instagram falla, la pauta pasa a TikTok Ads.</li>
+            <li><strong>Presentación.</strong> Armamos la presentación final en Canva, con un estilo limpio en verde y azul.</li>
+          </ol>
+        </div>
+        <div class="campo campo--aprendizajes campo--lista" data-raya>
+          <h4 class="etiqueta">Resultados y aprendizajes</h4>
+          <p>Entregamos una propuesta completa de agencia, con su identidad, sus valores y una campaña de prueba.</p>
+          <ul class="aprendizajes">
+            <li><strong>Hacer que cada valor se vea en el trabajo.</strong> Cuando armamos la campaña, cada valor tuvo que aparecer en algo concreto. La estrategia quedó en las métricas y la adaptabilidad, en el plan de contingencia. Un valor que no se ve en lo que hace la agencia sobra.</li>
+            <li><strong>Atar la idea creativa a un indicador.</strong> El concepto de la campaña tenía su objetivo y una meta, como un CTR mínimo de 1,8 %. Así aprendí a convertir una idea en algo que el cliente puede comprobar.</li>
+            <li><strong>Planificar lo que puede fallar.</strong> El plan B en TikTok Ads deja la respuesta lista antes de que Instagram falle. Una propuesta profesional también dice qué pasa si algo sale mal.</li>
+            <li><strong>Cuidar la presentación.</strong> Una estética coherente hace que el cliente confíe en la propuesta antes de leer el detalle.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Piece 04: Burger King art book -->
+    <article class="caso" id="caso-burger" aria-labelledby="caso-burger-titulo">
+      <header class="marco rejilla caso__cabeza" data-raya="gruesa">
+        <p class="caso__num" aria-hidden="true">04</p>
+        <dl class="caso__ficha">
+          <dt class="etiqueta">Asignatura</dt>
+          <dd>Estrategias publicitarias</dd>
+        </dl>
+        <h3 class="caso__titulo" id="caso-burger-titulo">
+          <span class="caso__nombre">Libro de arte Burger King</span>
+        </h3>
+      </header>
+
+      <div class="galeria" data-galeria>
+        <div class="marco galeria__barra">
+          <p class="galeria__estado etiqueta">
+            <span class="sin-js">5 páginas · desliza hacia los lados</span>
+            <span class="con-js" aria-hidden="true">Página <b data-actual>01</b> / 05</span>
+          </p>
+          <div class="galeria__controles">
+            <button class="galeria__boton" type="button" data-paso="-1" aria-label="Página anterior del libro de arte"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M16 9H2.5M8 3 2 9l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></svg></button>
+            <button class="galeria__boton" type="button" data-paso="1" aria-label="Página siguiente del libro de arte"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2 9h13.5M10 3l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></svg></button>
+          </div>
+        </div>
+        <div class="galeria__pista" tabindex="0" role="region" aria-label="Páginas del libro de arte Burger King. Usa las flechas del teclado para avanzar.">
+          <ol class="galeria__lista">
+            <li class="galeria__item">
+              <figure>
+                <img src="img/bk-01.jpg" width="1280" height="720" loading="lazy" alt="Portada del libro de arte Burger King: una hamburguesa sobre fondo crema con formas naranjas.">
+                <figcaption class="etiqueta"><b>01</b> Portada</figcaption>
+              </figure>
+            </li>
+            <li class="galeria__item">
+              <figure>
+                <img src="img/bk-11.jpg" width="1280" height="720" loading="lazy" alt="Página «Moodboard»: collage de fotos de comida a la parrilla, vegetales y una persona corriendo.">
+                <figcaption class="etiqueta"><b>02</b> Moodboard</figcaption>
+              </figure>
+            </li>
+            <li class="galeria__item">
+              <figure>
+                <img src="img/bk-12.jpg" width="1280" height="720" loading="lazy" alt="Página «Paleta de colores»: franjas de rojo, naranja, amarillo, verde y marrón con sus códigos de color.">
+                <figcaption class="etiqueta"><b>03</b> Paleta de colores</figcaption>
+              </figure>
+            </li>
+            <li class="galeria__item">
+              <figure>
+                <img src="img/bk-06.jpg" width="1280" height="720" loading="lazy" alt="Página de análisis del concepto y visión artística, con un storyboard de seis cuadros.">
+                <figcaption class="etiqueta"><b>04</b> Storyboard</figcaption>
+              </figure>
+            </li>
+            <li class="galeria__item">
+              <figure>
+                <img src="img/bk-26.jpg" width="1280" height="720" loading="lazy" alt="Página «Vestuario y caracterización»: un corredor con ropa deportiva frente a un local de Burger King.">
+                <figcaption class="etiqueta"><b>05</b> Vestuario y caracterización</figcaption>
+              </figure>
+            </li>
+          </ol>
+        </div>
+      </div>
+      <div class="marco rejilla caso__texto">
+        <div class="campo campo--objetivo" data-raya>
+          <h4 class="etiqueta">Objetivo</h4>
+          <p>Conceptualizar la imagen visual del nuevo menú fit de Burger King Venezuela y demostrar que lo saludable cabe dentro de la identidad rebelde y parrillera de la marca.</p>
+        </div>
+        <div class="campo campo--contexto" data-raya>
+          <h4 class="etiqueta">Contexto</h4>
+          <p>Burger King se percibe como un sitio de comida rápida donde lo sano no es opción. La marca lanza un menú fit y necesita llegar a personas que cuidan su alimentación y quieren salir de la rutina sin culpa.</p>
+        </div>
+        <div class="campo campo--reto" data-raya>
+          <h4 class="etiqueta">Brief o reto</h4>
+          <p>Crear el libro de arte de una pieza audiovisual: una persona que está cambiando sus hábitos trota por Las Mercedes y descubre el nuevo menú fit. El mensaje clave es «Sé el rey sin ninguna culpa».</p>
+        </div>
+        <div class="campo campo--insights campo--lista" data-raya>
+          <h4 class="etiqueta">Insights</h4>
+          <ul>
+            <li>Quien sigue una dieta también quiere, a veces, comer distinto.</li>
+            <li>Este público toma muy en cuenta la parte nutricional de lo que come.</li>
+            <li>Lo fit no debe verse como una dieta aburrida, sino con la energía real de la ciudad.</li>
+          </ul>
+        </div>
+
+        <div class="rol" data-raya="gruesa">
+          <h4 class="rol__etiqueta etiqueta">Rol</h4>
+          <p class="rol__texto"><strong>Encargada de paleta de colores y elementos visuales.</strong> Definí los colores del libro y los llevé a las texturas, los props y el vestuario de la pieza.</p>
+        </div>
+
+        <div class="campo campo--herramientas" data-raya>
+          <h4 class="etiqueta">Herramientas</h4>
+          <ul class="herramientas">
+            <li>Canva</li>
+          </ul>
+          <p>Utilizamos Canva para armar el libro de arte y sus páginas.</p>
+        </div>
+        <div class="campo campo--proceso campo--lista" data-raya>
+          <h4 class="etiqueta">Ejecución</h4>
+          <ol class="pasos">
+            <li><strong>Concepto y público.</strong> Definimos la historia de la pieza y su público: de 18 a 50 años, nivel socioeconómico medio a alto, en zonas urbanas cerca de gimnasios y oficinas. El tono visual es energético y real.</li>
+            <li><strong>Referentes visuales.</strong> Tomamos el caos urbano de una escena de <i>The Wolf of Wall Street</i>, el entrenamiento en la calle del video <i>Shape of You</i> y el contraste entre lo urbano y lo natural de una obra de Enrico Armas.</li>
+            <li><strong>Paleta de colores.</strong> Esta fue mi parte principal. Mantuve el rojo, el naranja y el amarillo de la marca y sumé el verde para la salud, el blanco para la limpieza y el marrón para la parrilla. Cada color tiene una razón escrita en el libro.</li>
+            <li><strong>Elementos visuales.</strong> Llevé la paleta a las texturas de cemento y acero, a los props y al vestuario del corredor. Ahí sumamos el azul, que no está en la paleta de la marca, para representar la hidratación y hacer que el rojo y el naranja resalten más.</li>
+            <li><strong>Producción.</strong> Cerramos con las locaciones (Las Mercedes y Parque del Este), el storyboard, el guion técnico y un presupuesto de 220 USD.</li>
+          </ol>
+        </div>
+        <div class="campo campo--aprendizajes campo--lista" data-raya>
+          <h4 class="etiqueta">Resultados y aprendizajes</h4>
+          <p>Entregamos un libro de arte de 33 páginas, listo para producir la pieza.</p>
+          <ul class="aprendizajes">
+            <li><strong>Justificar cada color.</strong> Un color sin razón es decoración. Cuando cada color dice algo del mensaje, la paleta se puede defender frente al cliente.</li>
+            <li><strong>Salir de la paleta cuando refuerza la marca.</strong> El azul del vestuario no es de Burger King, pero hace que sus colores se vean más vivos. Aprendí que un contraste bien elegido también trabaja para la marca.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 04 Contacto -->
+  <section class="contacto" id="contacto" aria-labelledby="contacto-titulo">
+    <div class="marco rejilla">
+      <h2 class="cabeza" id="contacto-titulo" data-raya="gruesa">
+        <span class="cabeza__num">04</span>
+        <span class="cabeza__nombre">Contacto</span>
+      </h2>
+      <p class="contacto__cierre">Construir una identidad profesional también es demostrarla en cada proyecto.</p>
+      <dl class="contacto__correo" data-raya>
+        <dt class="etiqueta">Correo</dt>
+        <dd><a href="mailto:a.florido@gmail.com">a.florido<wbr>@gmail.com</a></dd>
+        <dt class="etiqueta">WhatsApp</dt>
+        <dd><a href="https://wa.me/584245785306" target="_blank" rel="noopener">+58 424 578 5306</a></dd>
+        <dt class="etiqueta">CV</dt>
+        <dd><a href="cv/alexandra-florido-cv.pdf" download="Alexandra-Florido-CV.pdf">Descargar CV (PDF)</a></dd>
+      </dl>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="marco rejilla pie__fila">
+    <p class="pie__nombre">Alexandra Florido</p>
+    <p class="pie__datos etiqueta">Comunicación Social, opción Comunicaciones Integradas de Mercadeo · UCAB, Caracas</p>
+    <a class="pie__arriba etiqueta" href="#inicio">
+      Volver al inicio
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 14.5v-12M2.5 7.5 8 2l5.5 5.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></svg>
+    </a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var raiz = document.documentElement;
+  var reducir = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* Galleries. Buttons and arrow keys move one slide. The counter follows the scroll. */
+  document.querySelectorAll("[data-galeria]").forEach(function (galeria) {
+    var pista = galeria.querySelector(".galeria__pista");
+    var items = pista.querySelectorAll(".galeria__item");
+    var anterior = galeria.querySelector('[data-paso="-1"]');
+    var siguiente = galeria.querySelector('[data-paso="1"]');
+    var actual = galeria.querySelector("[data-actual]");
+    var pendiente = false;
+
+    function margenInicio() {
+      return parseFloat(window.getComputedStyle(pista).paddingLeft) || 0;
+    }
+
+    function enFinal() {
+      return pista.scrollLeft >= pista.scrollWidth - pista.clientWidth - 4;
+    }
+
+    function indice() {
+      if (enFinal()) {
+        return items.length - 1;
+      }
+      var x = pista.scrollLeft + margenInicio();
+      var mejor = 0;
+      var distancia = Infinity;
+      items.forEach(function (item, i) {
+        var d = Math.abs(item.offsetLeft - x);
+        if (d < distancia) {
+          distancia = d;
+          mejor = i;
+        }
+      });
+      return mejor;
+    }
+
+    function actualizar() {
+      pendiente = false;
+      var i = indice() + 1;
+      actual.textContent = (i < 10 ? "0" : "") + i;
+      anterior.setAttribute("aria-disabled", pista.scrollLeft <= 4 ? "true" : "false");
+      siguiente.setAttribute("aria-disabled", enFinal() ? "true" : "false");
+    }
+
+    function ir(paso) {
+      var destino = Math.max(0, Math.min(items.length - 1, indice() + paso));
+      pista.scrollTo({
+        left: items[destino].offsetLeft - margenInicio(),
+        behavior: reducir.matches ? "auto" : "smooth"
+      });
+    }
+
+    anterior.addEventListener("click", function () {
+      if (anterior.getAttribute("aria-disabled") !== "true") {
+        ir(-1);
+      }
+    });
+
+    siguiente.addEventListener("click", function () {
+      if (siguiente.getAttribute("aria-disabled") !== "true") {
+        ir(1);
+      }
+    });
+
+    pista.addEventListener("keydown", function (evento) {
+      if (evento.target !== pista) {
+        return;
+      }
+      if (evento.key === "ArrowRight") {
+        evento.preventDefault();
+        ir(1);
+      } else if (evento.key === "ArrowLeft") {
+        evento.preventDefault();
+        ir(-1);
+      }
+    });
+
+    pista.addEventListener("scroll", function () {
+      if (!pendiente) {
+        pendiente = true;
+        window.requestAnimationFrame(actualizar);
+      }
+    }, { passive: true });
+
+    window.addEventListener("resize", actualizar);
+    actualizar();
+  });
+
+  /* Rules draw in once, when they enter the view. */
+  if (raiz.classList.contains("con-motion")) {
+    var observador = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (entrada) {
+        if (entrada.isIntersecting) {
+          entrada.target.classList.add("visto");
+          observador.unobserve(entrada.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -6% 0px" });
+
+    document.querySelectorAll("[data-raya]").forEach(function (elemento) {
+      observador.observe(elemento);
+    });
+  }
+
+  /* The nav marks the section in view. */
+  if ("IntersectionObserver" in window) {
+    var enlaces = document.querySelectorAll(".cabecera__nav a");
+    var porId = {};
+    enlaces.forEach(function (enlace) {
+      porId[enlace.getAttribute("href").slice(1)] = enlace;
+    });
+
+    var espia = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (entrada) {
+        if (!entrada.isIntersecting) {
+          return;
+        }
+        enlaces.forEach(function (enlace) {
+          enlace.removeAttribute("aria-current");
+        });
+        var activo = porId[entrada.target.id];
+        if (activo) {
+          activo.setAttribute("aria-current", "true");
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+
+    ["inicio", "perfil", "experiencia", "proyectos", "contacto"].forEach(function (id) {
+      var seccion = document.getElementById(id);
+      if (seccion) {
+        espia.observe(seccion);
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
